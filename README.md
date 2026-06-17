@@ -1,39 +1,39 @@
-# 7 Wonders — Marcador
+# 7 Wonders — Score Pad
 
-Una app web ligera (un solo archivo, sin dependencias) para reemplazar la libreta física de conteo de puntos del juego de mesa **7 Wonders**.
+A lightweight web app (single file, no dependencies) that replaces the physical final-scoring notepad for the board game **7 Wonders**.
 
-![Hecho con HTML/CSS/JS vanilla](https://img.shields.io/badge/stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-c9a227)
+![Built with vanilla HTML/CSS/JS](https://img.shields.io/badge/stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-c9a227)
 
-## Características
+## Features
 
-- **Jugadores** — añade de 2 a 7, cada uno con su ficha de color.
-- **Las 7 categorías oficiales** de puntuación, cada una con su icono y color del juego:
-  - ⚔️ Militar (acepta valores negativos)
-  - 🪙 Tesoro — convierte **monedas ÷ 3** automáticamente
-  - 🏛️ Maravillas · Civiles · Comercio · Gremios
-  - ⚙️ Ciencia
-- **Calculadora de Ciencia** — introduce tus símbolos (engranaje / tablilla / compás) y aplica la fórmula real `símbolos² + 7×sets`.
-- **Total en vivo** que se recalcula al instante.
-- **Resultados** — podio top-3 animado con corona, ranking completo y desglose por categoría.
-- **Desempate por monedas**, siguiendo la regla oficial.
-- **Guardado automático** en `localStorage` — recarga sin perder la partida.
-- Diseño responsive con estética de pergamino y oro, animaciones y confeti.
+- **Players** — add 2 to 7, each with a colored token.
+- **All 7 official scoring categories**, each with its in-game icon and color:
+  - ⚔️ Military (accepts negative values)
+  - 🪙 Treasury — automatically converts **coins ÷ 3**
+  - 🏛️ Wonders · Civilian · Commercial · Guilds
+  - ⚙️ Science
+- **Science calculator** — enter your symbols (gear / tablet / compass) and it applies the real formula `symbols² + 7×sets`.
+- **Live total** that recalculates instantly.
+- **Results** — animated top-3 podium with crown, full ranking, and a per-category breakdown.
+- **Coin tiebreaker**, following the official rule.
+- **Auto-save** to `localStorage` — reload without losing the game.
+- Responsive design with a papyrus-and-gold aesthetic, animations, and confetti.
 
-## Uso
+## Usage
 
-No requiere build ni servidor. Abre `index.html` en cualquier navegador:
+No build step or server required. Open `index.html` in any browser:
 
 ```bash
-# desde la carpeta del proyecto
+# from the project folder
 start index.html      # Windows
 open index.html       # macOS
 ```
 
-## Reglas de referencia
+## Reference rules
 
 - [Scoring — UltraBoardGames](https://www.ultraboardgames.com/7wonders/scoring.php)
 - [7 Wonders — Wikipedia](https://en.wikipedia.org/wiki/7_Wonders_(board_game))
 
 ---
 
-Marcador no oficial, hecho por afición. *7 Wonders* es propiedad de Repos Production / Asmodee.
+Unofficial score pad, made by a fan. *7 Wonders* is owned by Repos Production / Asmodee.
