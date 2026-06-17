@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>7 Wonders — Marcador</title>
+<title>7 Wonders — Score Pad</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -298,60 +298,60 @@
   <header>
     <div class="crest">7</div>
     <h1>WONDERS</h1>
-    <span class="subtitle">CONTEO&nbsp;FINAL</span>
+    <span class="subtitle">FINAL&nbsp;SCORING</span>
   </header>
 
   <div class="steps" id="steps">
-    <div class="step-pill active" data-step="0"><span class="num">1</span> Jugadores</div>
-    <div class="step-pill" data-step="1"><span class="num">2</span> Puntuación</div>
-    <div class="step-pill" data-step="2"><span class="num">3</span> Resultados</div>
+    <div class="step-pill active" data-step="0"><span class="num">1</span> Players</div>
+    <div class="step-pill" data-step="1"><span class="num">2</span> Scoring</div>
+    <div class="step-pill" data-step="2"><span class="num">3</span> Results</div>
   </div>
 
   <div class="panel">
     <!-- ===== SCREEN 1: players ===== -->
     <section class="screen active" id="screen-players">
-      <div class="panel-title">Reúne a los constructores</div>
-      <div class="panel-hint">Añade entre 2 y 7 jugadores</div>
+      <div class="panel-title">Gather the builders</div>
+      <div class="panel-hint">Add between 2 and 7 players</div>
       <div class="add-row">
-        <input type="text" id="nameInput" placeholder="Nombre del jugador…" maxlength="18" autocomplete="off">
+        <input type="text" id="nameInput" placeholder="Player name…" maxlength="18" autocomplete="off">
         <button class="btn btn-gold" id="addBtn">+</button>
       </div>
       <ul class="player-list" id="playerList"></ul>
       <div class="nav-row">
-        <button class="btn btn-gold" id="toScores" disabled>Comenzar conteo →</button>
+        <button class="btn btn-gold" id="toScores" disabled>Start scoring →</button>
       </div>
     </section>
 
     <!-- ===== SCREEN 2: scoring ===== -->
     <section class="screen" id="screen-scores">
-      <div class="panel-title">Marca los puntos</div>
-      <div class="panel-hint">El total se calcula al instante</div>
+      <div class="panel-title">Tally the points</div>
+      <div class="panel-hint">The total updates instantly</div>
       <div id="scoreCards"></div>
       <div class="nav-row">
-        <button class="btn btn-ghost" id="backToPlayers">← Jugadores</button>
-        <button class="btn btn-gold" id="toResults">Ver resultados →</button>
+        <button class="btn btn-ghost" id="backToPlayers">← Players</button>
+        <button class="btn btn-gold" id="toResults">See results →</button>
       </div>
     </section>
 
     <!-- ===== SCREEN 3: results ===== -->
     <section class="screen" id="screen-results">
-      <div class="panel-title" id="winnerTitle">¡Victoria!</div>
-      <div class="panel-hint">El desempate favorece a quien tenga más monedas</div>
+      <div class="panel-title" id="winnerTitle">Victory!</div>
+      <div class="panel-hint">Ties are broken by who holds the most coins</div>
       <div class="podium" id="podium"></div>
       <div class="rank-table" id="rankTable"></div>
       <div class="breakdown">
-        <div class="bd-toggle"><button class="btn btn-ghost" id="bdToggle" style="padding:9px 16px;font-size:0.8rem;">Ver desglose por categoría</button></div>
+        <div class="bd-toggle"><button class="btn btn-ghost" id="bdToggle" style="padding:9px 16px;font-size:0.8rem;">Show category breakdown</button></div>
         <div style="overflow-x:auto;"><table class="bd-table" id="bdTable"></table></div>
       </div>
       <div class="nav-row">
-        <button class="btn btn-ghost" id="backToScores">← Editar puntos</button>
-        <button class="btn btn-gold" id="newGame">Nueva partida</button>
+        <button class="btn btn-ghost" id="backToScores">← Edit points</button>
+        <button class="btn btn-gold" id="newGame">New game</button>
       </div>
     </section>
   </div>
 
   <footer>
-    Marcador no oficial para <b>7&nbsp;Wonders</b> · hecho con afición
+    Unofficial score pad for <b>7&nbsp;Wonders</b> · made by a fan
   </footer>
 
   <div id="confetti"></div>
@@ -373,13 +373,13 @@ const ICONS = {
 
 /* ===== categories ===== */
 const CATS = [
-  { key:'military', name:'Militar',    color:'var(--c-military)', sub:'fichas (puede ser −)' },
-  { key:'coins',    name:'Tesoro',     color:'var(--c-coins)',    sub:'monedas ÷ 3' },
-  { key:'wonders',  name:'Maravillas', color:'var(--c-wonders)',  sub:'etapas construidas' },
-  { key:'civilian', name:'Civiles',    color:'var(--c-civilian)', sub:'cartas azules' },
-  { key:'commerce', name:'Comercio',   color:'var(--c-commerce)', sub:'cartas amarillas' },
-  { key:'guilds',   name:'Gremios',    color:'var(--c-guilds)',   sub:'cartas moradas' },
-  { key:'science',  name:'Ciencia',    color:'var(--c-science)',  sub:'cartas verdes' },
+  { key:'military', name:'Military',  color:'var(--c-military)', sub:'tokens (can be −)' },
+  { key:'coins',    name:'Treasury',  color:'var(--c-coins)',    sub:'coins ÷ 3' },
+  { key:'wonders',  name:'Wonders',   color:'var(--c-wonders)',  sub:'built stages' },
+  { key:'civilian', name:'Civilian',  color:'var(--c-civilian)', sub:'blue cards' },
+  { key:'commerce', name:'Commercial',color:'var(--c-commerce)', sub:'yellow cards' },
+  { key:'guilds',   name:'Guilds',    color:'var(--c-guilds)',   sub:'purple cards' },
+  { key:'science',  name:'Science',   color:'var(--c-science)',  sub:'green cards' },
 ];
 
 const TOKEN_COLORS = ['#c0392b','#2f6fb0','#3f9150','#d6a526','#7d4e9e','#e0a31f','#0e8d86'];
@@ -434,7 +434,7 @@ const nameInput = document.getElementById('nameInput');
 function renderPlayers(){
   playerList.innerHTML = '';
   if (!players.length){
-    playerList.innerHTML = '<li class="empty-note">Aún no hay jugadores en la mesa…</li>';
+    playerList.innerHTML = '<li class="empty-note">No players at the table yet…</li>';
   }
   players.forEach((p,i)=>{
     const li = document.createElement('li');
@@ -443,7 +443,7 @@ function renderPlayers(){
     li.innerHTML = `
       <span class="token">${p.name.charAt(0).toUpperCase()}</span>
       <span class="pname"></span>
-      <button class="remove" title="Quitar">×</button>`;
+      <button class="remove" title="Remove">×</button>`;
     li.querySelector('.pname').textContent = p.name;
     li.querySelector('.remove').onclick = ()=>{ players.splice(i,1); renderPlayers(); save(); };
     playerList.appendChild(li);
@@ -483,7 +483,7 @@ function renderScores(){
           <div class="cat-meta">
             <div class="cat-name">${c.name}</div>
             <div class="cat-sub">${c.sub}</div>
-            ${c.key==='science' ? `<button class="sci-toggle" data-sci="${p.id}">⚙ calculadora de símbolos</button>` : ''}
+            ${c.key==='science' ? `<button class="sci-toggle" data-sci="${p.id}">⚙ symbol calculator</button>` : ''}
           </div>
           <input class="score-input" type="number" inputmode="numeric"
                  data-pid="${p.id}" data-key="${c.key}" value="${p.scores[c.key]}"
@@ -495,14 +495,14 @@ function renderScores(){
       <div class="sp-head">
         <span class="token">${p.name.charAt(0).toUpperCase()}</span>
         <span class="pname"></span>
-        <span class="ptotal" id="tot-${p.id}">0<small>PUNTOS</small></span>
+        <span class="ptotal" id="tot-${p.id}">0<small>POINTS</small></span>
       </div>
       <div class="cat-grid">${cells}</div>
       <div class="sci-calc ${p.sci.open?'open':''}" id="sci-${p.id}">
         <div class="sci-row">
-          <div class="sci-sym">${ICONS.cog}<input class="score-input" type="number" inputmode="numeric" data-pid="${p.id}" data-sci="cog" value="${p.sci.cog}"><label>Engranaje</label></div>
-          <div class="sci-sym">${ICONS.tablet}<input class="score-input" type="number" inputmode="numeric" data-pid="${p.id}" data-sci="tablet" value="${p.sci.tablet}"><label>Tablilla</label></div>
-          <div class="sci-sym">${ICONS.compass}<input class="score-input" type="number" inputmode="numeric" data-pid="${p.id}" data-sci="compass" value="${p.sci.compass}"><label>Compás</label></div>
+          <div class="sci-sym">${ICONS.cog}<input class="score-input" type="number" inputmode="numeric" data-pid="${p.id}" data-sci="cog" value="${p.sci.cog}"><label>Gear</label></div>
+          <div class="sci-sym">${ICONS.tablet}<input class="score-input" type="number" inputmode="numeric" data-pid="${p.id}" data-sci="tablet" value="${p.sci.tablet}"><label>Tablet</label></div>
+          <div class="sci-sym">${ICONS.compass}<input class="score-input" type="number" inputmode="numeric" data-pid="${p.id}" data-sci="compass" value="${p.sci.compass}"><label>Compass</label></div>
         </div>
         <div class="sci-result" id="scires-${p.id}"></div>
       </div>`;
@@ -538,7 +538,7 @@ function updateSciResult(p){
   const el = document.getElementById('scires-'+p.id);
   if (!el) return;
   const vp = scienceVP(p.sci);
-  el.innerHTML = `Puntuación de ciencia = <b>${vp}</b> pts &nbsp;<span style="opacity:.6">(símbolos² + 7×sets)</span>`;
+  el.innerHTML = `Science score = <b>${vp}</b> pts &nbsp;<span style="opacity:.6">(symbols² + 7×sets)</span>`;
 }
 function bumpTotal(p, animate){
   const el = document.getElementById('tot-'+p.id);
@@ -554,7 +554,7 @@ function renderResults(){
   const ranked = players.map(p=>({ p, total: total(p), coins: num(p.scores.coins) }))
     .sort((a,b)=> b.total - a.total || b.coins - a.coins);
 
-  document.getElementById('winnerTitle').textContent = ranked.length ? `🏆 ${ranked[0].p.name} gana` : '¡Victoria!';
+  document.getElementById('winnerTitle').textContent = ranked.length ? `🏆 ${ranked[0].p.name} wins` : 'Victory!';
 
   const podium = document.getElementById('podium');
   podium.innerHTML = '';
@@ -585,7 +585,7 @@ function renderResults(){
       <span class="rank-pos">${i+1}</span>
       <span class="token">${r.p.name.charAt(0).toUpperCase()}</span>
       <span class="rank-name"></span>
-      ${tied ? `<span class="rank-break">empate · ${r.coins} 🪙</span>` : ''}
+      ${tied ? `<span class="rank-break">tie · ${r.coins} 🪙</span>` : ''}
       <span class="rank-score">${r.total}</span>`;
     row.querySelector('.rank-name').textContent = r.p.name;
     rt.appendChild(row);
@@ -597,7 +597,7 @@ function renderResults(){
 
 function renderBreakdown(ranked){
   const t = document.getElementById('bdTable');
-  let head = '<tr><th>Jugador</th>';
+  let head = '<tr><th>Player</th>';
   CATS.forEach(c=> head += `<th><span class="bd-dot" style="background:${c.color}"></span><br>${c.name.slice(0,4)}</th>`);
   head += '<th>Total</th></tr>';
   let body = '';
@@ -613,11 +613,11 @@ function escapeHtml(s){ return s.replace(/[&<>"]/g, m=>({'&':'&amp;','<':'&lt;',
 document.getElementById('bdToggle').onclick = e=>{
   const t = document.getElementById('bdTable');
   t.classList.toggle('open');
-  e.target.textContent = t.classList.contains('open') ? 'Ocultar desglose' : 'Ver desglose por categoría';
+  e.target.textContent = t.classList.contains('open') ? 'Hide breakdown' : 'Show category breakdown';
 };
 document.getElementById('backToScores').onclick = ()=> goto(1);
 document.getElementById('newGame').onclick = ()=>{
-  if (!confirm('¿Empezar una partida nueva? Se borrarán los jugadores y puntos.')) return;
+  if (!confirm('Start a new game? Players and points will be cleared.')) return;
   players = []; nextId = 1; save(); renderPlayers(); goto(0);
 };
 
